@@ -10,11 +10,11 @@ jobs:
       - name: Prepare CifAuth
         run: |
           if [ -f cifauth-pwa.zip ]; then unzip -o cifauth-pwa.zip; rm -f cifauth-pwa.zip; fi
-          grep -q '"site"' firebase.json || sed -i 's/"public": "."/"site": "SITE_ID_YAHAN", "public": "."/' firebase.json
+          grep -q '"site"' firebase.json || sed -i 's/"public": "."/"site": "cifauth2fa", "public": "."/' firebase.json
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: '${{ secrets.GITHUB_TOKEN }}'
           firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}'
           channelId: live
-          projectId: 'cifauth2fa'
+          projectId: 'cipherfinity'
           
