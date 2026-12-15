@@ -1,0 +1,20 @@
+name: Deploy CifAuth
+on:
+  push:
+    branches: [ main ]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare CifAuth
+        run: |
+          if [ -f cifauth-pwa.zip ]; then unzip -o cifauth-pwa.zip; rm -f cifauth-pwa.zip; fi
+          grep -q '"site"' firebase.json || sed -i 's/"public": "."/"site": "SITE_ID_YAHAN", "public": "."/' firebase.json
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: '${{ secrets.GITHUB_TOKEN }}'
+          firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}'
+          channelId: live
+          projectId: 'PROJECT_ID_YAHAN'
+          
