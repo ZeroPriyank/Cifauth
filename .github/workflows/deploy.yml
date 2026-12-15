@@ -8,13 +8,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Prepare CifAuth
+        id: prep
+        env:
+          SA_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: |
           if [ -f cifauth-pwa.zip ]; then unzip -o cifauth-pwa.zip; rm -f cifauth-pwa.zip; fi
-          grep -q '"site"' firebase.json || sed -i 's/"public": "."/"site": "cifauth2fa", "public": "."/' firebase.json
+          PID=$(python3 -c 'import json,os; print(json.loads(os.environ["SA_JSON"])["project_id"])')
+          echo "project_id=$PID" >> "$GITHUB_OUTPUT"
+          echo "Using Firebase Project: $PID"
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: '${{ secrets.GITHUB_TOKEN }}'
           firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}'
           channelId: live
-          projectId: 'cipherfinity'
+          projectId: '${{ steps.prep.outputs.project_id }}'
           
